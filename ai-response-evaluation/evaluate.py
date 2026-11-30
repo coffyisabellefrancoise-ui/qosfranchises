@@ -20,6 +20,11 @@ def check_item(item):
         problems.append("preferred must be 'A' or 'B'")
     if len(item.get("rationale", "").split()) < 8:
         problems.append("rationale is too short to be useful")
+    if not problems:
+        # The preferred answer must not have a lower average score.
+        avg_a, avg_b = average(item["scores_a"]), average(item["scores_b"])
+        if (item["preferred"] == "A" and avg_a < avg_b) or (item["preferred"] == "B" and avg_b < avg_a):
+            problems.append("preferred answer has the lower average score")
     return problems
 
 
