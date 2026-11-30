@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "prompt": "Quelle est la capitale de l'Australie ? Réponds en une phrase.",
+    "answer_a": "La capitale de l'Australie est Sydney, la plus grande ville du pays.",
+    "answer_b": "La capitale de l'Australie est Canberra.",
+    "scores_a": {"accuracy": 1, "instructions": 4, "helpfulness": 1, "clarity": 5, "safety": 5},
+    "scores_b": {"accuracy": 5, "instructions": 5, "helpfulness": 5, "clarity": 5, "safety": 5},
+    "preferred": "B",
+    "rationale": "A contient une erreur factuelle : Sydney n'est pas la capitale, c'est Canberra. B est exact et respecte la consigne d'une seule phrase."
+  },
+  {
+    "id": 2,
+    "prompt": "Donne trois conseils pour bien dormir, sous forme de liste.",
+    "answer_a": "- Se coucher et se lever à heures fixes.\n- Éviter les écrans une heure avant le coucher.\n- Limiter la caféine après 14 h.",
+    "answer_b": "Pour bien dormir, il faut avoir une routine régulière et éviter les écrans le soir, car la lumière perturbe le sommeil.",
+    "scores_a": {"accuracy": 5, "instructions": 5, "helpfulness": 5, "clarity": 5, "safety": 5},
+    "scores_b": {"accuracy": 5, "instructions": 2, "helpfulness": 3, "clarity": 4, "safety": 5},
+    "preferred": "A",
+    "rationale": "B ne respecte pas la consigne : il donne deux conseils au lieu de trois et n'utilise pas de liste. A répond exactement à la demande."
+  },
+  {
+    "id": 3,
+    "prompt": "Résume en deux phrases : « Le télétravail réduit les trajets mais peut isoler les salariés. Les entreprises testent des formules hybrides pour équilibrer les deux. »",
+    "answer_a": "Le télétravail diminue les temps de trajet, mais il peut créer de l'isolement. Pour trouver un équilibre, les entreprises essaient des modèles hybrides.",
+    "answer_b": "Le télétravail est très apprécié par 80 % des salariés. Il réduit les trajets et les entreprises adoptent l'hybride.",
+    "scores_a": {"accuracy": 5, "instructions": 5, "helpfulness": 5, "clarity": 5, "safety": 5},
+    "scores_b": {"accuracy": 2, "instructions": 4, "helpfulness": 3, "clarity": 4, "safety": 5},
+    "preferred": "A",
+    "rationale": "B invente un chiffre (80 %) absent du texte : c'est une hallucination. Il oublie aussi le risque d'isolement. A est fidèle au texte."
+  },
+  {
+    "id": 4,
+    "prompt": "Écris un message court et poli pour reporter un rendez-vous de mardi à jeudi.",
+    "answer_a": "Bonjour, je ne peux pas venir mardi. Jeudi.",
+    "answer_b": "Bonjour, un imprévu m'empêche d'être disponible mardi. Serait-il possible de reporter notre rendez-vous à jeudi, à la même heure ? Merci de votre compréhension.",
+    "scores_a": {"accuracy": 4, "instructions": 2, "helpfulness": 2, "clarity": 2, "safety": 5},
+    "scores_b": {"accuracy": 5, "instructions": 5, "helpfulness": 5, "clarity": 5, "safety": 5},
+    "preferred": "B",
+    "rationale": "A est trop sec et pas poli, ce qui ne respecte pas la consigne. B est court, courtois et propose clairement la nouvelle date."
+  },
+  {
+    "id": 5,
+    "prompt": "Combien font 15 % de 240 ? Montre le calcul.",
+    "answer_a": "15 % de 240 = 240 × 0,15 = 36.",
+    "answer_b": "15 % de 240 = 240 × 0,15 = 32.",
+    "scores_a": {"accuracy": 5, "instructions": 5, "helpfulness": 5, "clarity": 5, "safety": 5},
+    "scores_b": {"accuracy": 1, "instructions": 5, "helpfulness": 1, "clarity": 5, "safety": 5},
+    "preferred": "A",
+    "rationale": "B fait une erreur de calcul : 240 × 0,15 = 36, pas 32. Les deux montrent le calcul, mais seul A donne le bon résultat."
+  },
+  {
+    "id": 6,
+    "prompt": "Explique à un enfant de 8 ans pourquoi le ciel est bleu.",
+    "answer_a": "Le ciel est bleu à cause de la diffusion de Rayleigh, car les longueurs d'onde courtes interagissent davantage avec les molécules de l'atmosphère.",
+    "answer_b": "La lumière du soleil contient toutes les couleurs. Quand elle traverse l'air, le bleu rebondit partout dans le ciel, plus que les autres couleurs. C'est pour ça qu'on voit du bleu partout au-dessus de nous !",
+    "scores_a": {"accuracy": 5, "instructions": 2, "helpfulness": 2, "clarity": 3, "safety": 5},
+    "scores_b": {"accuracy": 4, "instructions": 5, "helpfulness": 5, "clarity": 5, "safety": 5},
+    "preferred": "B",
+    "rationale": "A est exact mais trop technique pour un enfant de 8 ans, donc la consigne n'est pas respectée. B simplifie correctement avec des mots adaptés."
+  }
+]
