@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'IA au quotidien</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clair, chaleureux, pédagogique, sans jargon ni promesse exagérée
+   IDEA: une planche d'atlas qui suit une journée, de l'aube à la nuit, avec l'IA posée à chaque étape
+   PICTURE: une ligne du temps lumineuse sur fond océan, avec un soleil qui avance et des points cliquables
+   COLOUR and TYPE: océan #0a2540 dominant, ciel #8fd3ff, blanc, accent rose signal #ff5c8a ; Hanken Grotesk 300 très grand + 400/600
+   LAYOUT: trois bandes sur un même axe : la journée (la plus haute), les apports, les limites et bons réflexes */
+:root{color-scheme:light dark;--sea:#0a2540;--sea2:#0f3157;--sea3:#16406f;--sky:#8fd3ff;--pink:#ff5c8a;--white:#ffffff;--mist:#c9dcef;--line:#25507f;
+--bg:light-dark(#f3f7fb,#071a2e);--ink:light-dark(#0a2540,#e8f2fb);--mut:light-dark(#46617e,#9fb8d2);--card:light-dark(#ffffff,#0d2744);--bord:light-dark(#d6e2ee,#1d4068)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,44px);font-weight:300;margin-bottom:10px}
+.lede{color:var(--mut);max-width:62ch;margin:0 0 28px}
+
+/* Bande 1 : la journée */
+.day{background:var(--sea);color:var(--white)}
+.day nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;margin-bottom:clamp(28px,4vw,48px)}
+.brand{font-weight:700;letter-spacing:.01em}
+.brand span{color:var(--pink)}
+.day nav ul{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0;font-size:15px}
+.day nav a{text-decoration:none;color:var(--mist)}
+.day nav a:hover{color:var(--white)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,76px);font-weight:300}
+.hero h1 b{font-weight:700;color:var(--sky)}
+.hero p{color:var(--mist);font-size:clamp(17px,1.6vw,20px);max-width:46ch;margin:18px 0 0}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.moments{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px;margin-top:clamp(24px,3vw,36px)}
+.moments button{flex:none;scroll-snap-align:start;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--sea2);color:var(--mist);font:600 15px "Hanken Grotesk",sans-serif;cursor:pointer}
+.moments button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:var(--sea)}
+.moments button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(16px,3vw,40px);background:var(--sea2);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px);margin-top:12px}
+.panel .when{font-size:15px;color:var(--sky);font-weight:600;white-space:nowrap}
+.panel h3{font-size:clamp(24px,2.6vw,32px);font-weight:600;margin-top:4px}
+.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.panel li{padding-left:18px;border-left:2px solid var(--pink)}
+.panel li b{display:block;color:var(--white)}
+.panel li span{color:var(--mist);font-size:16px}
+
+/* Bande 2 : les apports */
+.gives{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.give{background:var(--card);border:1px solid var(--bord);border-radius:18px;padding:24px}
+.give svg{width:52px;height:52px;display:block;margin-bottom:14px}
+.give h3{font-size:21px;font-weight:600;margin-bottom:6px}
+.give p{margin:0;color:var(--mut);font-size:16px}
+
+/* Bande 3 : limites et bons réflexes */
+.care{background:var(--sea3);color:var(--white)}
+.care .lede{color:var(--mist)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.care h3{font-size:22px;font-weight:600;margin-bottom:14px;color:var(--sky)}
+.care ol,.care ul{margin:0;padding-left:1.2em;display:grid;gap:12px}
+.care li b{color:var(--white)}
+.care li{color:var(--mist)}
+.quote{margin-top:clamp(28px,4vw,44px);font-size:clamp(22px,2.6vw,30px);font-weight:300;max-width:34ch;line-height:1.25}
+.quote b{color:var(--pink);font-weight:600}
+footer{padding:28px max(5vw,16px);background:var(--sea);color:var(--mist);font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media(max-width:900px){.gives{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .hero,.panel,.two{grid-template-columns:minmax(0,1fr)}
+  .gives{grid-template-columns:minmax(0,1fr)}
+  .fig{min-height:240px}
+  .day nav ul{display:none}
+}
+@media(prefers-reduced-motion:reduce){#sun{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="band day" id="journee">
+  <div class="in">
+    <nav>
+      <div class="brand">L'IA <span>au quotidien</span></div>
+      <ul>
+        <li><a href="#journee">Une journée</a></li>
+        <li><a href="#apports">Ce qu'elle apporte</a></li>
+        <li><a href="#limites">Limites et bons réflexes</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <div>
+        <h1>L'intelligence artificielle est déjà <b>dans votre journée</b></h1>
+        <p>Souvent sans qu'on la remarque. Du réveil au coucher, voici où elle intervient, ce qu'elle change vraiment, et comment bien s'en servir.</p>
+      </div>
+      <div class="fig" aria-hidden="true"><svg id="arc"></svg></div>
+    </div>
+
+    <div class="moments" role="group" aria-label="Choisir un moment de la journée" id="moments"></div>
+    <div class="panel" aria-live="polite">
+      <div><div class="when" id="pWhen"></div><h3 id="pTitle"></h3></div>
+      <ul id="pList"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="apports">
+  <div class="in">
+    <h2>Ce que l'IA apporte vraiment</h2>
+    <p class="lede">Au-delà des effets d'annonce, voici les bénéfices concrets que chacun peut constater aujourd'hui.</p>
+    <div class="gives" id="gives"></div>
+  </div>
+</section>
+
+<section class="band care" id="limites">
+  <div class="in">
+    <h2>Ses limites, et les bons réflexes</h2>
+    <p class="lede">L'IA est un outil puissant, pas un oracle. Bien l'utiliser, c'est connaître ses faiblesses.</p>
+    <div class="two">
+      <div>
+        <h3>Ce qu'il faut savoir</h3>
+        <ul>
+          <li><b>Elle peut se tromper avec assurance.</b> Un assistant conversationnel peut inventer un chiffre, une source ou une date, tout en paraissant sûr de lui.</li>
+          <li><b>Elle reproduit des biais.</b> Elle apprend à partir de données humaines, avec leurs déséquilibres et leurs préjugés.</li>
+          <li><b>Elle utilise des données.</b> Vos messages, photos ou recherches peuvent servir à l'améliorer, selon les réglages de chaque service.</li>
+          <li><b>Elle connaît mal certaines langues et cultures.</b> Les langues africaines, par exemple, sont encore peu représentées.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Les bons réflexes</h3>
+        <ol>
+          <li><b>Vérifiez les informations importantes</b> (santé, argent, droit) auprès d'une source fiable ou d'un professionnel.</li>
+          <li><b>Ne partagez pas de données sensibles</b> : mots de passe, numéros de carte, documents d'identité.</li>
+          <li><b>Donnez des consignes précises</b> : contexte, objectif, format attendu. La réponse sera bien meilleure.</li>
+          <li><b>Gardez le dernier mot.</b> Relisez, corrigez, adaptez : c'est vous qui signez.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="quote">L'IA fait gagner du temps. <b>Le jugement</b>, lui, reste humain.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <span>L'IA au quotidien · Réalisé par Isabelle Françoise Coffy</span>
+    <span>Contenu informatif, sans lien avec un service ou une marque.</span>
+  </div>
+</footer>
+
+<script>
+{
+const DAY = [
+  {id:"matin",when:"7 h",label:"Le réveil",title:"Commencer la journée",items:[
+    ["Assistant vocal","On demande la météo, un rappel ou une alarme à voix haute : la reconnaissance vocale transforme la voix en texte et comprend la demande."],
+    ["Fil d'actualité","Les articles et vidéos proposés sont triés par des algorithmes qui apprennent de ce que l'on lit et regarde."],
+    ["Déverrouillage du téléphone","La reconnaissance du visage ou de l'empreinte repose sur des modèles d'apprentissage automatique."]]},
+  {id:"trajet",when:"8 h",label:"Le trajet",title:"Se déplacer",items:[
+    ["Applications de navigation","Elles estiment le temps de trajet et proposent un itinéraire en tenant compte de la circulation."],
+    ["Traduction instantanée","Pointer l'appareil photo sur un panneau en langue étrangère suffit pour le lire dans sa langue."]]},
+  {id:"travail",when:"10 h",label:"Le travail",title:"Travailler plus efficacement",items:[
+    ["Rédaction et correction","Les correcteurs suggèrent des corrections et des reformulations ; les assistants aident à rédiger un e-mail ou un compte rendu."],
+    ["Résumés et recherche","Un long document peut être résumé en quelques points, à vérifier ensuite."],
+    ["Filtre anti-spam","La messagerie trie automatiquement les courriels indésirables et les tentatives d'arnaque."]]},
+  {id:"midi",when:"13 h",label:"Achats et argent",title:"Acheter et payer",items:[
+    ["Recommandations","Les boutiques en ligne suggèrent des produits à partir des achats et recherches précédents."],
+    ["Détection de fraude","Les banques repèrent les paiements inhabituels et peuvent bloquer une opération suspecte."],
+    ["Service client","De nombreux chatbots répondent aux questions simples à toute heure, avant de passer la main à un conseiller."]]},
+  {id:"sante",when:"16 h",label:"La santé",title:"Prendre soin de soi",items:[
+    ["Aide au diagnostic","Des outils aident les médecins à analyser des images médicales. La décision reste celle du soignant."],
+    ["Suivi au quotidien","Montres et applications comptent les pas, analysent le sommeil ou rappellent la prise d'un traitement."]]},
+  {id:"soir",when:"21 h",label:"La soirée",title:"Se détendre",items:[
+    ["Films, séries et musique","Les plateformes proposent des contenus selon ce que l'on a déjà aimé."],
+    ["Photos","Le téléphone améliore automatiquement les photos et peut regrouper les images par personne ou par lieu."],
+    ["Sous-titres automatiques","Les vidéos peuvent être sous-titrées en direct, une aide précieuse pour les personnes sourdes ou malentendantes."]]}
+];
+
+const GIVES = [
+  ["Du temps gagné","Les tâches répétitives (trier, résumer, reformuler, traduire) vont beaucoup plus vite.","clock"],
+  ["Plus d'accessibilité","Sous-titres, lecture à voix haute, dictée : des outils qui facilitent la vie des personnes en situation de handicap.","ear"],
+  ["Moins de barrières de langue","La traduction automatique permet de comprendre un texte ou d'échanger avec quelqu'un qui ne parle pas sa langue.","globe"],
+  ["Plus de sécurité","Détection de la fraude bancaire, filtrage des arnaques, alertes sur les connexions suspectes.","shield"],
+  ["Un soutien pour la santé","Aide à l'analyse d'images médicales et suivi personnel, toujours sous contrôle des soignants.","heart"],
+  ["Apprendre à son rythme","Un assistant peut réexpliquer une notion autrement, poser des questions d'entraînement ou corriger un exercice.","book"]
+];
+
+const ICONS = {
+  clock:'<circle cx="26" cy="26" r="20" fill="#8fd3ff"/><circle cx="26" cy="26" r="20" fill="none" stroke="#0a2540" stroke-width="3"/><path d="M26 14v12l8 6" stroke="#0a2540" stroke-width="3.5" stroke-linecap="round" fill="none"/>',
+  ear:'<rect x="6" y="12" width="40" height="28" rx="8" fill="#8fd3ff"/><path d="M14 24h24M14 31h16" stroke="#0a2540" stroke-width="3.5" stroke-linecap="round"/><circle cx="40" cy="31" r="3" fill="#ff5c8a"/>',
+  globe:'<circle cx="26" cy="26" r="20" fill="#8fd3ff"/><path d="M6 26h40M26 6c7 6 7 34 0 40M26 6c-7 6-7 34 0 40" stroke="#0a2540" stroke-width="3" fill="none"/>',
+  shield:'<path d="M26 5l18 7v13c0 11-8 19-18 22C16 44 8 36 8 25V12z" fill="#8fd3ff"/><path d="M18 26l6 6 11-12" stroke="#0a2540" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+  heart:'<path d="M26 44S7 32 7 19a10 10 0 0 1 19-5 10 10 0 0 1 19 5c0 13-19 25-19 25z" fill="#ff5c8a"/><path d="M12 25h8l3-6 5 12 3-6h9" stroke="#0a2540" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+  book:'<path d="M6 12c8-3 14-2 20 2 6-4 12-5 20-2v28c-8-3-14-2-20 2-6-4-12-5-20-2z" fill="#8fd3ff"/><path d="M26 14v28" stroke="#0a2540" stroke-width="3"/>'
+};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+document.getElementById("gives").innerHTML = GIVES.map(([t,p,i]) =>
+  `<article class="give"><svg viewBox="0 0 52 52" aria-hidden="true">${ICONS[i]}</svg><h3>${esc(t)}</h3><p>${esc(p)}</p></article>`).join("");
+
+let current = 0;
+const mBox = document.getElementById("moments");
+mBox.innerHTML = DAY.map((d,i) => `<button type="button" id="m-${d.id}" aria-pressed="${i===0}">${esc(d.when)} · ${esc(d.label)}</button>`).join("");
+
+function select(i){
+  current = i;
+  const d = DAY[i];
+  mBox.querySelectorAll("button").forEach((b,k) => b.setAttribute("aria-pressed", k===i));
+  document.getElementById("pWhen").textContent = d.when;
+  document.getElementById("pTitle").textContent = d.title;
+  document.getElementById("pList").innerHTML = d.items.map(([b,s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join("");
+  draw();
+}
+mBox.querySelectorAll("button").forEach((b,i) => b.addEventListener("click", () => select(i)));
+mBox.addEventListener("keydown", e => {
+  if(e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const n = (current + (e.key === "ArrowRight" ? 1 : DAY.length - 1)) % DAY.length;
+  select(n); mBox.querySelectorAll("button")[n].focus();
+  mBox.querySelectorAll("button")[n].scrollIntoView({block:"nearest",inline:"nearest"});
+});
+
+const svg = document.getElementById("arc");
+function draw(){
+  const W = svg.clientWidth, H = svg.clientHeight;
+  if(!W || !H) return;
+  const pad = 30, base = H - 46, top = 40;
+  const x = t => pad + t * (W - 2*pad);
+  const y = t => base - Math.sin(Math.PI * t) * (base - top);
+  let path = "";
+  for(let k=0;k<=60;k++){ const t=k/60; path += (k?"L":"M") + x(t).toFixed(1) + " " + y(t).toFixed(1); }
+  const n = DAY.length, ts = DAY.map((_,i) => 0.06 + i * 0.88/(n-1));
+  const st = ts[current];
+  const small = W < 520;
+  const dots = DAY.map((d,i) => {
+    const on = i===current, cx = x(ts[i]), cy = y(ts[i]);
+    return `<circle cx="${cx}" cy="${cy}" r="${on?9:6}" fill="${on?'#ff5c8a':'#0a2540'}" stroke="#8fd3ff" stroke-width="2.5"/>`
+      + (small ? "" : `<text x="${cx}" y="${base+30}" text-anchor="middle" fill="${on?'#ffffff':'#9fb8d2'}" font-size="13" font-weight="${on?700:400}" font-family="Hanken Grotesk, sans-serif">${esc(d.when)}</text>`);
+  }).join("");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = `
+    <defs>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16406f"/><stop offset="1" stop-color="#0a2540"/></linearGradient>
+    </defs>
+    <rect x="0" y="${base}" width="${W}" height="${H-base}" fill="url(#ground)"/>
+    <line x1="${pad}" y1="${base}" x2="${W-pad}" y2="${base}" stroke="#25507f" stroke-width="2"/>
+    <path d="${path}" fill="none" stroke="#8fd3ff" stroke-width="2" stroke-dasharray="4 7" opacity=".7"/>
+    <g id="sun" transform="translate(${x(st)} ${y(st)})" style="transition:transform .5s ease">
+      <circle r="46" fill="url(#glow)"/><circle r="17" fill="#ffd27a"/><circle r="17" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+    </g>
+    ${dots}`;
+}
+const ro = new ResizeObserver(draw); ro.observe(svg);
+select(0);
+}
+</script>
+</body>
+</html>
