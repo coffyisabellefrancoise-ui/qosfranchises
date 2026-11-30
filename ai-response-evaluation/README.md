@@ -5,6 +5,7 @@ A small, readable project that shows how I evaluate AI answers, the core task of
 It contains:
 - **A rating rubric** with five criteria (accuracy, instruction following, helpfulness, clarity, safety).
 - **20 side-by-side comparisons** in French: one prompt, two AI answers, my preferred answer and my written justification.
+- **Detailed written justifications** for every comparison in `RATIONALES.md`: what I checked, the decisive error, and how to fix the losing answer.
 - **A Python script** that checks the dataset and prints a quality report.
 - **Automatic tests** that make sure every rating is valid and consistent.
 
@@ -32,6 +33,7 @@ Topics include health, personal finance (FCFA), telecoms (fibre and 4G), custome
 ai-response-evaluation/
 ├── README.md
 ├── RUBRIC.md                    Rating criteria and scale
+├── RATIONALES.md                Detailed justification for each comparison (French)
 ├── data/
 │   └── comparisons_fr.json      Prompt + answer A + answer B + verdict + rationale
 ├── evaluate.py                  Validates the dataset and prints a report
