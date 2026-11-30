@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isabelle Françoise Coffy – AI Projects Portfolio</title>
+<meta name="description" content="AI trainer portfolio: conversational AI tools designed by Isabelle Françoise Coffy – prompt design, evaluation logic and anti-hallucination guardrails.">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#16181d;--mut:#5f6470;--line:#e4e2db;--acc:#0f6b4f;--acc2:#e7f3ee;--tag:#f1efe8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#111312;--card:#1a1d1b;--ink:#eceeec;--mut:#9aa39e;--line:#2a2f2c;--acc:#4fc79a;--acc2:#16302a;--tag:#232724;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:48px 20px 64px}
+header{margin-bottom:40px}
+.kicker{color:var(--acc);font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.1;margin:0 0 14px;letter-spacing:-.02em}
+.lead{font-size:1.15rem;color:var(--mut);max-width:62ch;margin:0}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{background:var(--tag);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.9rem}
+.pill b{color:var(--acc)}
+h2{font-size:1.4rem;margin:44px 0 16px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin:0 0 6px;font-size:1.15rem}
+.card .what{color:var(--mut);margin:0 0 12px;font-size:.98rem}
+.card ul{margin:0;padding-left:18px;font-size:.95rem}
+.card li{margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{background:var(--acc2);color:var(--acc);border-radius:6px;padding:2px 8px;font-size:.8rem;font-weight:600}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.skills{grid-template-columns:1fr}}
+.skill{border-left:3px solid var(--acc);padding:4px 0 4px 14px}
+.skill b{display:block}
+.skill span{color:var(--mut);font-size:.95rem}
+.note{background:var(--acc2);border-radius:12px;padding:16px 18px;margin-top:40px;font-size:.95rem}
+footer{margin-top:40px;color:var(--mut);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kicker">AI Trainer · Portfolio</p>
+  <h1>Isabelle Françoise Coffy</h1>
+  <p class="lead">I design and test conversational AI tools: writing the prompts, defining how the AI evaluates answers, and adding guardrails so it stays factual and never invents information.</p>
+  <div class="langs">
+    <span class="pill"><b>Akan</b> · Native</span>
+    <span class="pill"><b>French</b> · Fluent (C1–C2)</span>
+    <span class="pill"><b>English</b> · Conversational (B1–B2)</span>
+  </div>
+</header>
+
+<h2>AI projects</h2>
+<div class="grid">
+  <article class="card">
+    <h3>PrepTalk – AI Interview Practice</h3>
+    <p class="what">A spoken job-interview simulator with an AI recruiter, in English and French.</p>
+    <ul>
+      <li>AI asks adaptive questions based on the role, job ad and candidate background</li>
+      <li>Scores each answer 0–10, with one strength, one improvement and a stronger rewrite</li>
+      <li>Final report: overall score, strengths, gaps and an action plan</li>
+      <li>Guardrail: rewrites use only the candidate's real facts, no invented employers or numbers</li>
+    </ul>
+    <div class="tags"><span>Prompt design</span><span>Evaluation rubric</span><span>Voice</span><span>FR / EN</span></div>
+  </article>
+
+  <article class="card">
+    <h3>Interview AI Copilot</h3>
+    <p class="what">An interview preparation workspace built around the candidate's CV and the job offer.</p>
+    <ul>
+      <li>Imports a CV (PDF or Word) and the full job description</li>
+      <li>AI profile analysis: pitch, strengths, gaps with the offer, questions to ask</li>
+      <li>Practice mode with an AI recruiter</li>
+      <li>Guardrail: the AI relies only on the information provided and never invents experience</li>
+    </ul>
+    <div class="tags"><span>Document parsing</span><span>Prompt design</span><span>Grounding</span></div>
+  </article>
+
+  <article class="card">
+    <h3>Agent Entretiens</h3>
+    <p class="what">A specialised recruitment agent that stays strictly on topic: preparing and running interviews.</p>
+    <ul>
+      <li>Two roles: candidate preparing an interview, or recruiter conducting one</li>
+      <li>Uses the job, company, CV, job ad and attached documents as context</li>
+      <li>Interview language selectable: French or English</li>
+      <li>Scoped behaviour: the agent declines requests outside its domain</li>
+    </ul>
+    <div class="tags"><span>Agent design</span><span>Scope control</span><span>Context design</span></div>
+  </article>
+
+  <article class="card">
+    <h3>Shop Assistant – demo</h3>
+    <p class="what">An automated customer assistant for small shops, with a dashboard for the manager.</p>
+    <ul>
+      <li>Answers customers in chat, shows products and takes orders</li>
+      <li>Alerts the manager and tracks messages, orders and sales (FCFA)</li>
+      <li>Presets for different types of shops</li>
+      <li>Designed for local businesses in Côte d'Ivoire</li>
+    </ul>
+    <div class="tags"><span>Conversation design</span><span>Customer support</span><span>UX</span></div>
+  </article>
+</div>
+
+<h2>What these projects show</h2>
+<div class="skills">
+  <div class="skill"><b>Prompt writing</b><span>Clear instructions, roles, output formats (JSON) and length limits.</span></div>
+  <div class="skill"><b>Evaluation &amp; rating</b><span>Scoring rubrics and written justifications for each answer.</span></div>
+  <div class="skill"><b>Hallucination control</b><span>Grounding the AI in source facts and forbidding invented details.</span></div>
+  <div class="skill"><b>Multilingual work</b><span>French and English interfaces; native Akan speaker.</span></div>
+  <div class="skill"><b>Testing &amp; iteration</b><span>Trying edge cases and refining prompts until outputs are reliable.</span></div>
+  <div class="skill"><b>User focus</b><span>Tools built for real users: job seekers, recruiters, shop owners.</span></div>
+</div>
+
+<p class="note"><b>Live demos available on request.</b> The interactive versions run inside Claude (Anthropic); I am happy to share access or show them during an interview.</p>
+
+<footer>© 2026 Isabelle Françoise Coffy</footer>
+</div>
+</body>
+</html>
