@@ -19,7 +19,6 @@ ai-response-evaluation/
 ├── RUBRIC.md                    Rating criteria and scale
 ├── data/
 │   ├── comparisons_fr.json      Prompt + answer A + answer B + verdict + rationale
-│   └── akan_template.csv        Template for Akan ↔ French items (native speaker work)
 └── evaluate.py                  Validates the dataset and prints a report
 ```
 
