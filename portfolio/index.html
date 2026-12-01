@@ -33,6 +33,15 @@ h2{font-size:1.4rem;margin:44px 0 16px;letter-spacing:-.01em}
 .skill{border-left:3px solid var(--acc);padding:4px 0 4px 14px}
 .skill b{display:block}
 .skill span{color:var(--mut);font-size:.95rem}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.links{grid-template-columns:1fr}}
+.lk{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:14px;padding:18px 20px;transition:transform .15s,border-color .15s}
+.lk:hover{transform:translateY(-2px);border-color:var(--acc)}
+.lk:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lk .k{display:block;font-size:.8rem;font-weight:700;color:var(--acc)}
+.lk b{display:block;font-size:1.08rem;margin:4px 0}
+.lk span:last-child{color:var(--mut);font-size:.94rem}
+@media(prefers-reduced-motion:reduce){.lk{transition:none}}
 .note{background:var(--acc2);border-radius:12px;padding:16px 18px;margin-top:40px;font-size:.95rem}
 footer{margin-top:40px;color:var(--mut);font-size:.85rem}
 </style>
@@ -42,7 +51,7 @@ footer{margin-top:40px;color:var(--mut);font-size:.85rem}
 <header>
   <p class="kicker">AI Trainer · Portfolio</p>
   <h1>Isabelle Françoise Coffy</h1>
-  <p class="lead">I design and test conversational AI tools: writing the prompts, defining how the AI evaluates answers, and adding guardrails so it stays factual and never invents information.</p>
+  <p class="lead">I design and test conversational AI tools: writing the prompts, defining how the AI evaluates answers, and adding guardrails so it stays factual and never invents information. I also bring hands-on experience in telecom sales team supervision and in graphic design.</p>
   <div class="langs">
     <span class="pill"><b>Akan</b> · Native</span>
     <span class="pill"><b>French</b> · Fluent (C1–C2)</span>
@@ -50,7 +59,15 @@ footer{margin-top:40px;color:var(--mut);font-size:.85rem}
   </div>
 </header>
 
-<h2>AI projects</h2>
+<h2>Published work</h2>
+<div class="links">
+  <a class="lk" href="https://github.com/coffyisabellefrancoise-ui/qosfranchises/tree/main/ai-response-evaluation"><span class="k">GitHub · AI evaluation</span><b>AI Response Evaluation (French)</b><span>20 side-by-side comparisons of AI answers, scoring rubric, detailed written justifications, Python checker with tests.</span></a>
+  <a class="lk" href="https://github.com/coffyisabellefrancoise-ui/qosfranchises/tree/main/stump-the-model"><span class="k">GitHub · Prompt writing</span><b>Stump the Model (French)</b><span>10 original trick prompts built on West African and telecom contexts, with expected answers and scoring rules.</span></a>
+  <a class="lk" href="https://coffyisabellefrancoise-ui.github.io/qosfranchises/ia-au-quotidien/"><span class="k">Website · Content</span><b>L'IA au quotidien</b><span>An interactive French website explaining where AI appears in daily life, what it brings and how to use it safely.</span></a>
+  <a class="lk" href="https://www.canva.com/d/Fn0YPyZVUXhRxU3"><span class="k">Canva · Graphic design</span><b>Graphic Design Portfolio</b><span>Posters, logos, social media visuals and editorial layouts.</span></a>
+</div>
+
+<h2>AI tools I designed</h2>
 <div class="grid">
   <article class="card">
     <h3>PrepTalk – AI Interview Practice</h3>
